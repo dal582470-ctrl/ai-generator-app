@@ -1,6 +1,11 @@
 "use client";
 import { useState } from "react";
 
+type ResultType = {
+  text?: string;
+};
+
+
 export default function Home() {
   const [prompt, setPrompt] = useState("");
   const [mode, setMode] = useState("text");
@@ -64,16 +69,10 @@ export default function Home() {
       >
         {loading ? "Generating..." : "Generate"}
       </button>
-
-      {result && (
-        <div className="mt-6">
-          {result.imageUrl ? (
-            <img src={result.imageUrl} alt="Generated" className="rounded shadow-lg" />
-          ) : (
-            <p className="text-gray-700">{result}</p>
+          {result?.text && (
+            <p className="mt-6 text-black">{result.text}</p>
           )}
-        </div>
-      )}
+      
     </div>
   );
 }
